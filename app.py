@@ -2,94 +2,83 @@ import streamlit as st
 import pandas as pd
 import joblib
 
-# Load Model
+# Load model and encoders
 model = joblib.load("laptop_price_model.joblib")
+encoders = joblib.load("encoders.joblib")
 
-st.set_page_config(page_title="Laptop Price Prediction", page_icon="💻")
+st.set_page_config(page_title="Laptop Price Predictor", page_icon="💻")
 
 st.title("Laptop Price Prediction")
-st.write("Enter laptop details to predict the price.")
+st.write("Enter laptop specifications below and click Predict.")
 
-company = st.number_input("Company Code", min_value=0)
-product = st.number_input("Product Code", min_value=0)
-typename = st.number_input("TypeName Code", min_value=0)
-inches = st.number_input("Screen Size (Inches)", value=15.6)
-ram = st.number_input("RAM (GB)", min_value=2, value=8)
-os = st.number_input("OS Code", min_value=0)
-weight = st.number_input("Weight (kg)", value=2.0)
+# Helper function
+def encode(col, value):
+    return encoders[col].transform([value])[0]
 
-screen = st.number_input("Screen Code", min_value=0)
-screenw = st.number_input("Screen Width", value=1920)
-screenh = st.number_input("Screen Height", value=1080)
-touchscreen = st.selectbox("Touchscreen", [0,1])
-ips = st.selectbox("IPS Panel", [0,1])
-retina = st.selectbox("Retina Display", [0,1])
+# User Inputs
+company = st.selectbox("Company", list(encoders["Company"].classes_))
+product = st.selectbox("Product", list(encoders["Product"].classes_))
+typename = st.selectbox("Type", list(encoders["TypeName"].classes_))
 
-cpu_company = st.number_input("CPU Company Code", min_value=0)
-cpu_freq = st.number_input("CPU Frequency", value=2.5)
-cpu_model = st.number_input("CPU Model Code", min_value=0)
+inches = st.number_input("Screen Size (Inches)", 10.0, 20.0, 15.6)
 
-primary_storage = st.number_input("Primary Storage (GB)", value=256)
-secondary_storage = st.number_input("Secondary Storage (GB)", value=0)
+ram = st.selectbox("RAM (GB)", [2, 4, 8, 16, 32, 64])
 
-primary_storage_type = st.number_input("Primary Storage Type Code", min_value=0)
-secondary_storage_type = st.number_input("Secondary Storage Type Code", min_value=0)
+os = st.selectbox("Operating System", list(encoders["OS"].classes_))
 
-gpu_company = st.number_input("GPU Company Code", min_value=0)
-gpu_model = st.number_input("GPU Model Code", min_value=0)
+weight = st.number_input("Weight (kg)", 0.5, 5.0, 2.0)
 
+screen = st.selectbox("Screen Type", list(encoders["Screen"].classes_))
+screenw = st.number_input("Screen Width", 800, 4000, 1920)
+screenh = st.number_input("Screen Height", 600, 3000, 1080)
+
+touchscreen = st.selectbox("Touchscreen", [0, 1])
+
+ips = st.selectbox("IPS Panel", [0, 1])
+
+retina = st.selectbox("Retina Display", [0, 1])
+
+cpu_company = st.selectbox("CPU Company", list(encoders["CPU_company"].classes_))
+cpu_freq = st.number_input("CPU Frequency (GHz)", 0.5, 6.0, 2.5)
+cpu_model = st.selectbox("CPU Model", list(encoders["CPU_model"].classes_))
+
+primary_storage = st.number_input("Primary Storage (GB)", 32, 4000, 256)
+secondary_storage = st.number_input("Secondary Storage (GB)", 0, 4000, 0)
+
+primary_type = st.selectbox("Primary Storage Type", list(encoders["PrimaryStorageType"].classes_))
+secondary_type = st.selectbox("Secondary Storage Type", list(encoders["SecondaryStorageType"].classes_))
+
+gpu_company = st.selectbox("GPU Company", list(encoders["GPU_company"].classes_))
+gpu_model = st.selectbox("GPU Model", list(encoders["GPU_model"].classes_))
+
+# Prediction
 if st.button("Predict Price"):
 
-    data = pd.DataFrame([[
+    input_data = pd.DataFrame([{
+        "Company": encode("Company", company),
+        "Product": encode("Product", product),
+        "TypeName": encode("TypeName", typename),
+        "Inches": inches,
+        "Ram": ram,
+        "OS": encode("OS", os),
+        "Weight": weight,
+        "Screen": encode("Screen", screen),
+        "ScreenW": screenw,
+        "ScreenH": screenh,
+        "Touchscreen": touchscreen,
+        "IPSPanel": ips,
+        "RetinaDisplay": retina,
+        "CPU_company": encode("CPU_company", cpu_company),
+        "CPU_freq": cpu_freq,
+        "CPU_model": encode("CPU_model", cpu_model),
+        "PrimaryStorage": primary_storage,
+        "SecondaryStorage": secondary_storage,
+        "PrimaryStorageType": encode("PrimaryStorageType", primary_type),
+        "SecondaryStorageType": encode("SecondaryStorageType", secondary_type),
+        "GPU_company": encode("GPU_company", gpu_company),
+        "GPU_model": encode("GPU_model", gpu_model)
+    }])
 
-        company,
-        product,
-        typename,
-        inches,
-        ram,
-        os,
-        weight,
-        screen,
-        screenw,
-        screenh,
-        touchscreen,
-        ips,
-        retina,
-        cpu_company,
-        cpu_freq,
-        cpu_model,
-        primary_storage,
-        secondary_storage,
-        primary_storage_type,
-        secondary_storage_type,
-        gpu_company,
-        gpu_model
+    prediction = model.predict(input_data)[0]
 
-    ]], columns=[
-        "Company",
-        "Product",
-        "TypeName",
-        "Inches",
-        "Ram",
-        "OS",
-        "Weight",
-        "Screen",
-        "ScreenW",
-        "ScreenH",
-        "Touchscreen",
-        "IPSpanel",
-        "RetinaDisplay",
-        "CPU_company",
-        "CPU_freq",
-        "CPU_model",
-        "PrimaryStorage",
-        "SecondaryStorage",
-        "PrimaryStorageType",
-        "SecondaryStorageType",
-        "GPU_company",
-        "GPU_model"
-    ])
-
-    prediction = model.predict(data)
-
-    st.success(f"Estimated Laptop Price: € {prediction[0]:.2f}")
+    st.success(f"Estimated Laptop Price: € {prediction:.2f}")
