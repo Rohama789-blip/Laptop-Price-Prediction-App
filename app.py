@@ -16,7 +16,7 @@ def encode(col, value):
     return encoders[col].transform([value])[0]
 
 # User Inputs
-Company = st.selectbox("Company", list(encoders["Company"].classes_))
+company = st.selectbox("Company", list(encoders["Company"].classes_))
 product = st.selectbox("Product", list(encoders["Product"].classes_))
 typename = st.selectbox("Type", list(encoders["TypeName"].classes_))
 
