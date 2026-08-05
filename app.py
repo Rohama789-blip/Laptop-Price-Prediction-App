@@ -78,7 +78,9 @@ if st.button("Predict Price"):
         "GPU_company": encode("GPU_company", gpu_company),
         "GPU_model": encode("GPU_model", gpu_model)
     }])
-
+st.write(input_data)
+st.write(input_data.columns.tolist())
+st.write(list(model.feature_names_in_))
     prediction = model.predict(input_data)[0]
 
     st.success(f"Estimated Laptop Price: € {prediction:.2f}")
