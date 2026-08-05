@@ -13,7 +13,7 @@ Laptop prices depend on many factors such as company, processor, RAM, storage, G
 ##  Dataset
 **Dataset:** Laptop Price Dataset
 
-https://www.kaggle.com/datasets/ionaskel/laptop-prices
+https://www.kaggle.com/datasets/owm4096/laptop-prices
 
 ---
 
