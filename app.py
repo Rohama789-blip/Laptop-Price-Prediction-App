@@ -18,7 +18,7 @@ pages = [
     st.Page(PAGES_DIR / "home.py", title="Overview", icon="🏠", default=True),
     st.Page(PAGES_DIR / "predict.py", title="Price Predictor", icon="💻"),
     st.Page(PAGES_DIR / "model.py", title="Model Insights", icon="📊"),
-    st.Page(PAGES_DIR / "about.py", title="About Project", icon="✦"),
+    st.Page(PAGES_DIR / "about.py", title="About Project", icon="ℹ️"),
 ]
 
 navigation = st.navigation(pages, position="top", expanded=False)
