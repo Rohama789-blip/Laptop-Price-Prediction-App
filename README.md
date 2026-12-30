@@ -1,107 +1,71 @@
-#  Laptop Price Prediction App
+# Laptop Price Prediction App
 
-##  Project Overview
-This project predicts the price of a laptop based on its specifications using Machine Learning. The model is deployed as an interactive Streamlit web application where users can enter laptop specifications and get the predicted price instantly.
+An interactive multi-page Streamlit application that estimates laptop prices from hardware and product specifications using a trained Random Forest regression model.
 
----
+## Live app
 
-##  Problem Statement
-Laptop prices depend on many factors such as company, processor, RAM, storage, GPU, operating system, and display specifications. This project aims to build a regression model that accurately predicts laptop prices from these features.
+https://laptop-price-predictor-r789.streamlit.app/
 
----
+## App pages
 
-##  Dataset
-**Dataset:** Laptop Price Dataset
+- **Overview** — project landing page and feature summary.
+- **Price Predictor** — enter device, display, performance and storage specifications to generate an estimate.
+- **Model Insights** — view the model comparison and understand the prediction workflow.
+- **About Project** — technology stack, dataset and repository information.
 
-https://www.kaggle.com/datasets/owm4096/laptop-prices
+## Machine-learning workflow
 
----
-
-##  Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Joblib
-- Streamlit
-
----
-
-##  Machine Learning Models
-
-The following regression models were trained and compared:
-
-- Linear Regression
-- Decision Tree Regressor
-- Random Forest Regressor
-
-### Model Performance
+The application uses saved categorical encoders and a trained regression model. The project README records the following model comparison:
 
 | Model | R² Score |
-|--------|----------|
+|---|---:|
 | Linear Regression | 0.7418 |
 | Decision Tree | 0.7568 |
 | Random Forest | 0.8722 |
 
-**Best Model:** Random Forest Regressor
+**Selected model:** Random Forest Regressor.
 
----
+The scores above are the documented evaluation values, not metrics recalculated by the live application.
 
-##  Live Streamlit App
+## Dataset
 
-https://laptop-price-predictor-r789.streamlit.app/
+[Laptop Price Dataset — Kaggle](https://www.kaggle.com/datasets/owm4096/laptop-prices)
 
----
+## Tech stack
 
-##  Repository Structure
+- Python
+- Pandas and NumPy
+- Scikit-learn
+- Joblib
+- Streamlit
+
+## Repository structure
 
 ```
 Laptop-Price-Prediction-App/
-|__ Laptop_Price_Prediction.ipynb
-│── app.py
-│── laptop_price_model.joblib
-│── encoders.joblib
-│── requirements.txt
-│── README.md
+├── app.py
+├── common.py
+├── pages/
+│   ├── home.py
+│   ├── predict.py
+│   ├── model.py
+│   └── about.py
+├── Laptop_Price_Prediction.ipynb
+├── laptop_price_model.joblib
+├── encoders.joblib
+├── requirements.txt
+└── runtime.txt
 ```
 
----
-
-##  How to Run
-
-1. Clone the repository
+## Run locally
 
 ```bash
 git clone https://github.com/Rohama789-blip/Laptop-Price-Prediction-App.git
-```
-
-2. Install dependencies
-
-```bash
+cd Laptop-Price-Prediction-App
 pip install -r requirements.txt
-```
-
-3. Run the application
-
-```bash
 streamlit run app.py
 ```
 
----
+## Note
 
-##  Features
-
-- Predict laptop prices instantly
-- User-friendly Streamlit interface
-- Machine Learning-based prediction
-- Fast and lightweight deployment
-
----
-
-##  Author
-
-**Rohama Kulsoom**
-
-GitHub:
-https://github.com/Rohama789-blip/Laptop-Price-Prediction-App
+Predictions are indicative estimates, not live marketplace quotes. Actual prices vary by region, seller, condition and market demand.
